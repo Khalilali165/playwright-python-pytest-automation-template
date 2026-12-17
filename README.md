@@ -118,6 +118,34 @@ allure open allure-report
 
 Alternatively, run `allure serve allure-results`. Allure CLI requires Java and a separately installed Allure command-line tool.
 
+## Playwright Trace Viewer
+
+The framework automatically starts Trace Recording for each test and saves a trace ZIP archive when a test fails.
+
+**No additional command or configuration is required to record failure traces.**
+
+Trace files are saved in the `traces/` directory.
+
+To open a saved trace, run:
+
+```powershell
+python -m playwright show-trace ".\traces\your-trace-file.zip"
+```
+
+Replace `your-trace-file.zip` with the actual ZIP filename generated inside the `traces/` directory.
+
+Trace Viewer allows you to inspect:
+
+- Browser actions and their execution timeline
+- DOM snapshots
+- Network activity
+- Screenshots captured during execution
+- Source information and errors
+
+**Note:** Successful test traces are not retained by the current configuration. Only failed test traces are saved.
+
+Trace files may contain URLs, page content, DOM snapshots and other sensitive test data. Review them before sharing or publishing.
+
 ## ARIA snapshots
 
 The checked-in file in `snapshots/` is an approved baseline for the SauceDemo login page. Normal tests compare the current page against this baseline and do not rewrite it.
@@ -138,7 +166,7 @@ Playwright-Automation-Template/
 ├── config/                  # Environment-based settings
 ├── pages/                   # Page Object classes
 ├── tests/ui/                # Browser UI tests
-├── tests/unit/              # Unit-test space
+├── tests/unit/               # Unit-test space
 ├── test_data/               # Test-data space
 ├── utilities/               # Logging and snapshot helpers
 ├── snapshots/               # Approved ARIA baselines
